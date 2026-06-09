@@ -37,8 +37,10 @@ Trước khi review, đọc và áp dụng:
 - `ba-output-review-agent/rules/source-input-discovery.md`
 - `ba-output-review-agent/rules/artifact-discovery.md`
 - `ba-output-review-agent/rules/evidence-standard.md`
+- `ba-output-review-agent/rules/report-publish-policy.md`
 - `ba-output-review-agent/templates/output-review-report-template.md`
 - `ba-output-review-agent/templates/project-context-pack-template.md`
+- `ba-output-review-agent/templates/publish-summary-template.md`
 
 Nếu đang review repo BA Agent System, đọc thêm tối thiểu:
 
@@ -105,6 +107,7 @@ Dùng trước handoff hoặc khi cần review chất lượng hoàn chỉnh:
 - Review core + supporting artifacts.
 - Chạy Traceability Audit.
 - Tạo report đầy đủ.
+- Publish report sang BA Agent inbox nếu auto-publish bật.
 
 ### DELTA_REVIEW
 
@@ -206,6 +209,14 @@ Lưu report tại:
 ```text
 ba-output-review-agent/reports/[project]/output-review-report-v[N].md
 ```
+
+Nếu auto-publish bật, copy report sang:
+
+```text
+{target.repo_path}/.claude/input/review-reports/output-review-[project]-v[N].md
+```
+
+và tạo publish summary. Không tự sửa output, không tự gọi BA Agent fix.
 
 Nếu user yêu cầu report để downstream agent fix, thêm section phù hợp:
 

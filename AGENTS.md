@@ -32,10 +32,12 @@ BA output review/
     │   ├── token-context-policy.md
     │   ├── source-input-discovery.md
     │   ├── artifact-discovery.md
-    │   └── evidence-standard.md
+    │   ├── evidence-standard.md
+    │   └── report-publish-policy.md
     ├── templates/
     │   ├── output-review-report-template.md
-    │   └── project-context-pack-template.md
+    │   ├── project-context-pack-template.md
+    │   └── publish-summary-template.md
     ├── checklists/
     │   ├── urd-srs-checklist.md
     │   ├── wireframe-checklist.md
@@ -61,8 +63,10 @@ Trước khi review output, đọc và áp dụng:
 - `ba-output-review-agent/rules/source-input-discovery.md` — tìm source/input gốc trước khi đánh giá context
 - `ba-output-review-agent/rules/artifact-discovery.md` — phát hiện latest artifact và phân loại core/supporting
 - `ba-output-review-agent/rules/evidence-standard.md` — tiêu chuẩn evidence/comment chất lượng
+- `ba-output-review-agent/rules/report-publish-policy.md` — tự động publish report sang BA Agent inbox
 - `ba-output-review-agent/templates/output-review-report-template.md` — format report chuẩn
 - `ba-output-review-agent/templates/project-context-pack-template.md` — format context pack nội bộ
+- `ba-output-review-agent/templates/publish-summary-template.md` — format summary sau khi publish report
 - `ba-output-review-agent/docs/operating-guide.md` — hướng dẫn vận hành package
 
 Khi target review là BA Agent System, đọc thêm rule nền tảng từ repo target nếu có:
@@ -125,6 +129,7 @@ Resolve project/path
 -> Severity Gate
 -> Review Report
 -> Optional Fix Handoff
+-> Publish Report To BA Agent
 ```
 
 ## Nguyên Tắc Review
@@ -146,11 +151,13 @@ Mặc định lưu report tại:
 ba-output-review-agent/reports/[project]/output-review-report-v[N].md
 ```
 
-Nếu cần đưa về BA Agent System để apply fix, copy report sang repo target:
+Sau khi tạo report, nếu bật auto-publish, Review Agent tự copy report sang BA Agent inbox:
 
 ```text
-.claude/input/review-reports/[tên-report].md
+{target.repo_path}/.claude/input/review-reports/output-review-[project]-v[N].md
 ```
+
+Không overwrite report cũ; nếu trùng tên thì tăng version.
 
 Report phải có tối thiểu:
 
@@ -163,6 +170,16 @@ Report phải có tối thiểu:
 - Recommended Next Action
 - Agent System Fix Handoff nếu finding nhắm vào agent/rule/skill
 - Project Output Fix Handoff nếu finding nhắm vào artifact output
+
+## Publish Report
+
+Sau khi review xong, nếu `auto_publish_to_ba_agent = true`, agent phải:
+
+- Lưu report nội bộ trong repo review.
+- Copy report sang `.claude/input/review-reports/` của BA Agent.
+- Tạo publish summary trong `ba-output-review-agent/reports/[project]/`.
+- Không tự sửa output và không tự gọi BA Agent fix.
+- Nếu publish fail, giữ report nội bộ và hướng dẫn copy thủ công.
 
 ## Context Pack
 

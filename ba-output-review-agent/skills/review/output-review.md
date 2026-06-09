@@ -11,7 +11,7 @@ tools: []
 Review chất lượng toàn bộ output của một project BA theo hướng external audit:
 
 ```text
-Resolve input -> Source/Input discovery -> Artifact inventory -> Context reconstruction -> Quality review -> Review report
+Resolve input -> Source/Input discovery -> Artifact inventory -> Context reconstruction -> Quality review -> Review report -> Publish report
 ```
 
 Skill này không tạo mới URD/SRS, không sửa artifact và không thay thế QA nội bộ của BA Agent.
@@ -23,6 +23,7 @@ Khi review `FULL_PROJECT_REVIEW`, skill này phải phối hợp thêm:
 - `ba-output-review-agent/rules/source-input-discovery.md`
 - `ba-output-review-agent/rules/artifact-discovery.md`
 - `ba-output-review-agent/rules/evidence-standard.md`
+- `ba-output-review-agent/rules/report-publish-policy.md`
 
 ## Phase 1 — Resolve Input
 
@@ -345,6 +346,34 @@ Dùng khi finding nhắm vào artifact output của một project.
 
 Không claim bảng này tương thích với `ba-agent-fix-agent` hiện tại nếu policy target chưa hỗ trợ sửa `.claude/output/[project]`.
 
+## Phase 9 — Publish Report To BA Agent
+
+Sau khi report được tạo, nếu `auto_publish_to_ba_agent = true` hoặc user yêu cầu tự động gửi report về BA Agent, áp dụng:
+
+```text
+ba-output-review-agent/rules/report-publish-policy.md
+```
+
+Publish flow:
+
+1. Lưu report nội bộ tại `ba-output-review-agent/reports/[project]/output-review-report-v[N].md`.
+2. Copy report sang target inbox:
+
+```text
+{target.repo_path}/{target.review_report_inbox}/output-review-[project]-v[N].md
+```
+
+3. Không overwrite report cũ; nếu trùng tên thì tăng version.
+4. Tạo publish summary theo:
+
+```text
+ba-output-review-agent/templates/publish-summary-template.md
+```
+
+5. Báo rõ publish status: `SUCCESS` hoặc `FAILED`.
+
+Review Agent không tự gọi BA Agent fix và không sửa artifact output.
+
 ## Gotchas
 
 - Đừng đọc full toàn bộ version history nếu user chỉ cần latest review.
@@ -356,3 +385,4 @@ Không claim bảng này tương thích với `ba-agent-fix-agent` hiện tại 
 - Đừng lặp lại nội dung tài liệu dài trong report.
 - Đừng review technical implementation chi tiết ngoài phạm vi BA.
 - Đừng để report chỉ toàn checklist PASS/FAIL; comment phải có insight và impact.
+- Đừng publish bằng cách overwrite report cũ trong BA Agent inbox.

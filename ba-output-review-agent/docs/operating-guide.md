@@ -23,13 +23,15 @@ Không thêm runtime mới vào `.claude/` khi user chỉ yêu cầu xây review
 6. Đọc `rules/source-input-discovery.md`.
 7. Đọc `rules/artifact-discovery.md`.
 8. Đọc `rules/evidence-standard.md`.
-9. Xác định project/path.
-10. Chạy Source/Input Discovery.
-11. Inventory artifact trước khi đọc full.
-12. Dựng Project Context Pack.
-13. Chạy Context Confidence Gate.
-14. Review theo 7 lens và checklist tương ứng.
-15. Tạo report theo template.
+9. Đọc `rules/report-publish-policy.md`.
+10. Xác định project/path.
+11. Chạy Source/Input Discovery.
+12. Inventory artifact trước khi đọc full.
+13. Dựng Project Context Pack.
+14. Chạy Context Confidence Gate.
+15. Review theo 7 lens và checklist tương ứng.
+16. Tạo report theo template.
+17. Nếu auto-publish bật, publish report sang BA Agent inbox và tạo publish summary.
 
 ## Report storage
 

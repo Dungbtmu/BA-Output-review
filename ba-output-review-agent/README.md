@@ -26,12 +26,14 @@ ba-output-review-agent/
 │       └── traceability-audit.md
 ├── templates/
 │   ├── output-review-report-template.md
-│   └── project-context-pack-template.md
+│   ├── project-context-pack-template.md
+│   └── publish-summary-template.md
 ├── rules/
 │   ├── token-context-policy.md
 │   ├── source-input-discovery.md
 │   ├── artifact-discovery.md
-│   └── evidence-standard.md
+│   ├── evidence-standard.md
+│   └── report-publish-policy.md
 ├── checklists/
 │   ├── urd-srs-checklist.md
 │   ├── wireframe-checklist.md
@@ -98,11 +100,19 @@ Trước Context Pack, agent bắt buộc chạy `Source/Input Discovery` để 
 ba-output-review-agent/reports/[project]/output-review-report-v[N].md
 ```
 
-Nếu muốn bridge về BA Agent để fix, copy report sang:
+Nếu muốn bridge về BA Agent để fix, report được publish sang:
 
 ```text
-.claude/input/review-reports/[tên-report].md
+{target.repo_path}/.claude/input/review-reports/output-review-[project]-v[N].md
 ```
+
+Nếu `auto_publish_to_ba_agent = true`, agent sẽ tự publish report và tạo summary tại:
+
+```text
+ba-output-review-agent/reports/[project]/publish-summary-v[N].md
+```
+
+Agent chỉ publish report, không tự sửa output và không tự gọi BA Agent fix.
 
 ## Nguyên tắc quan trọng
 

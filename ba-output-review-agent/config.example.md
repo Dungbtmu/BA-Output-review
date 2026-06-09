@@ -7,6 +7,7 @@ review_agent:
   language: vi
   default_mode: FULL_PROJECT_REVIEW
   report_root: ba-output-review-agent/reports
+  auto_publish_to_ba_agent: true
 
 target:
   name: ba-agent
@@ -14,6 +15,7 @@ target:
   output_root: .claude/output
   rules_root: .claude/rules
   input_root: .claude/input
+  review_report_inbox: .claude/input/review-reports
   source_roots:
     - .claude/input
     - .claude/input/Draft
@@ -27,6 +29,7 @@ review_defaults:
   require_source_discovery: true
   create_context_pack: true
   include_fix_handoff: true
+  publish_after_review: true
   stop_on_missing_project: true
   stop_on_low_context_confidence: false
 
